@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oswarts — Art & Imagination</title>
+<meta name="description" content="The creative corner of oswarts. Discover the portfolio and explore personalized art commissions.">
+<style>
+
+:root { --background: oklch(0.975 0.009 85); --foreground: oklch(0.27 0.018 100); --primary: oklch(0.40 0.065 158); --muted-foreground: oklch(0.52 0.015 100); --border: oklch(0.85 0.017 85); --card: oklch(0.96 0.015 85); --accent: oklch(0.91 0.035 145); --paper: oklch(0.992 0.005 85); --font-sans: Arial, Helvetica, sans-serif; --font-display: Georgia, 'Times New Roman', serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; }
+.site { max-width: 1160px; margin: auto; padding: 0 50px; }
+.header { height: 114px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.wordmark { font-family: var(--font-display); font-size: 34px; letter-spacing: -2px; }
+.wordmark span { color: var(--primary); font-size: 23px; margin-left: 6px; }
+nav { display: flex; gap: 34px; font-size: 13px; }
+nav a { padding: 9px 0; color: var(--muted-foreground); }
+nav a[aria-current=page], nav a:hover { color: var(--primary); border-bottom: 1px solid var(--primary); }
+.hero { position: relative; text-align: center; padding: 77px 0 58px; }
+.eyebrow { display: block; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-family: var(--font-display); font-size: clamp(50px, 6.2vw, 82px); font-weight: 400; letter-spacing: -4px; line-height: 1.06; margin: 25px 0 23px; }
+h1 em { font-weight: 400; color: var(--primary); }
+.intro { font-size: 14px; color: var(--muted-foreground); line-height: 1.8; margin: 0; }
+.spark { font-family: var(--font-display); color: var(--primary); position: absolute; font-size: 44px; top: 133px; left: 8%; transform: rotate(12deg); }
+.spark.second { top: 198px; left: auto; right: 8%; font-size: 28px; }
+.choose { display: flex; align-items: center; gap: 15px; justify-content: center; font-size: 10px; letter-spacing: 2px; color: var(--muted-foreground); text-transform: uppercase; margin: 0 0 28px; }
+.choose:before,.choose:after { content: ''; width: 44px; height: 1px; background: var(--border); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.choice-card { border: 1px solid var(--border); border-radius: 3px; padding: 30px 32px 27px; position: relative; display: block; background: var(--paper); transition: transform .2s, border-color .2s; }
+.choice-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+.choice-card.commission-card { background: var(--accent); }
+.card-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted-foreground); letter-spacing: 1.5px; }
+.pill { border: 1px solid var(--border); border-radius: 20px; font-size: 9px; letter-spacing: 0; padding: 6px 10px; }
+.art-motif { height: 147px; display: flex; align-items: center; justify-content: center; position: relative; margin-top: 8px; }
+.frame { width: 114px; height: 92px; border: 1px solid var(--primary); position: relative; transform: rotate(-8deg); background: var(--background); }
+.frame:before { content: ''; position: absolute; inset: 10px; border: 1px solid var(--border); }
+.frame:after { content: '✳'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 42px; color: var(--primary); }
+.frame.back { position: absolute; transform: translate(30px,-8px) rotate(9deg); background: var(--paper); }
+.orbit { width: 130px; height: 80px; border: 1px solid var(--primary); border-radius: 50%; transform: rotate(-25deg); position: relative; }
+.orbit:before { content: ''; position: absolute; inset: -1px; border: 1px solid var(--primary); border-radius: 50%; transform: rotate(65deg); }
+.orbit:after { content: '✦'; font-size: 69px; position: absolute; left: 36px; top: -7px; color: var(--primary); transform: rotate(25deg); }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: -1px; margin: 18px 0 10px; }
+.choice-card p { font-size: 12px; color: var(--muted-foreground); line-height: 1.7; margin: 0; }
+.card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 25px; font-size: 11px; }
+.arrow { font-size: 23px; font-weight: 400; }
+.note { text-align: center; font-family: var(--font-display); font-style: italic; font-size: 16px; color: var(--muted-foreground); margin: 35px 0 49px; }
+.footer { border-top: 1px solid var(--border); padding: 26px 0 32px; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted-foreground); }
+.footer span:last-child { letter-spacing: 1px; }
+.back-link { display: inline-block; font-size: 12px; margin-top: 34px; color: var(--muted-foreground); }
+.empty { text-align: center; padding: 95px 0 155px; }
+.empty .empty-star { color: var(--primary); font-size: 70px; }
+.empty h1 { margin-top: 32px; }
+.empty p { color: var(--muted-foreground); font-size: 13px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; margin-top: 25px; background: var(--primary); color: var(--paper); padding: 15px 22px; font-size: 12px; border-radius: 2px; }
+.service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin: 10px 0 44px; }
+.service { background: var(--paper); border: 1px solid var(--border); padding: 27px; }
+.service .service-icon { font-size: 34px; color: var(--primary); display: block; margin: 25px 0; }
+.service h2 { font-size: 27px; }
+.service p { font-size: 12px; line-height: 1.8; color: var(--muted-foreground); }
+.service small { font-size: 10px; color: var(--primary); display: block; margin-top: 24px; }
+.process { border-top: 1px solid var(--border); padding: 25px 0 20px; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin: 27px 0 35px; }
+.steps h3 { font-size: 13px; font-weight: 400; }
+.steps h3 span { color: var(--primary); font-family: var(--font-display); font-style: italic; margin-right: 8px; }
+.steps p { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; }
+.contact-note { padding: 24px; background: var(--accent); text-align: center; font-size: 13px; line-height: 1.8; margin-bottom: 40px; }
+.contact-note p { font-size: 12px; margin: 6px 0 0; color: var(--muted-foreground); }
+@media(max-width: 650px) { .site { padding: 0 24px; } .header { height: 88px; } .wordmark { font-size: 28px; } nav { gap: 17px; font-size: 11px; } .hero { padding: 65px 0 42px; } h1 { letter-spacing: -2px; } .spark { display: none; } .intro { font-size: 13px; } .cards,.service-grid,.steps { grid-template-columns: 1fr; } .choice-card { padding: 25px; } .footer { gap: 20px; line-height: 1.6; } .empty { padding: 85px 0 120px; } .service-grid { gap: 12px; } .steps { gap: 8px; } }
+@media(prefers-reduced-motion: reduce) { .choice-card { transition: none; } .choice-card:hover { transform: none; } }
+
+/* Single-file navigation: native anchors + CSS, no JavaScript needed. */
+.view { display: none; scroll-margin-top: 20px; }
+#home { display: block; }
+body:has(#portfolio:target) #home, body:has(#commissions:target) #home { display: none; }
+#portfolio:target, #commissions:target { display: block; }
+body:not(:has(#portfolio:target,#commissions:target)) nav a[href="#home"],body:has(#portfolio:target) nav a[href="#portfolio"],body:has(#commissions:target) nav a[href="#commissions"] { color: var(--primary); border-bottom: 1px solid var(--primary); }
+
+</style>
+</head>
+<body>
+<!-- Change your artist name or commission descriptions below. All styles are above. -->
+<div class="site"><header class="header"><a href="#home" class="wordmark" aria-label="oswarts home">oswarts<span aria-hidden="true">✳</span></a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#commissions">Commissions</a></nav></header><main id="home" class="view"><section class="hero"><span class="eyebrow">THE ART & IMAGINATION OF OSWARTS</span><span class="spark" aria-hidden="true">✧</span><h1>A little imagination.<br><em>Something entirely you.</em></h1><p class="intro">Welcome to my little corner of the internet.<br>Take a look around, or let’s create something together.</p><span class="spark second" aria-hidden="true">✧</span></section><div class="choose">WHERE WOULD YOU LIKE TO GO?</div><div class="cards"><a class="choice-card" href="#portfolio"><div class="card-top"><span>01 / EXPLORE</span><span class="pill">Coming soon</span></div><div class="art-motif" aria-hidden="true"><div class="frame back"></div><div class="frame"></div></div><h2>Portfolio</h2><p>A collection of little worlds and creative explorations.<br>Something good is on its way.</p><div class="card-bottom"><span>Explore my work</span><span class="arrow" aria-hidden="true">↗</span></div></a><a class="choice-card commission-card" href="#commissions"><div class="card-top"><span>02 / CREATE</span><span class="pill">Made for you</span></div><div class="art-motif" aria-hidden="true"><div class="orbit"></div></div><h2>Art commissions</h2><p>Your character, your story, your one-of-a-kind idea.<br>Let’s bring it to life.</p><div class="card-bottom"><span>Discover commissions</span><span class="arrow" aria-hidden="true">↗</span></div></a></div><p class="note">A small space for big ideas.</p></main><main id="portfolio" class="view"><a class="back-link" href="#home">← Back to home</a><section class="empty"><span class="eyebrow">PORTFOLIO</span><div class="empty-star" aria-hidden="true">✳</div><h1>Coming soon</h1><a class="button" href="#home">Back to home <span aria-hidden="true">↗</span></a></section></main><main id="commissions" class="view"><a class="back-link" href="#home">← Back to home</a><section class="hero"><span class="eyebrow">A COLLABORATION, A LITTLE MAGIC</span><h1>Your idea.<br><em>My imagination.</em></h1><p class="intro">Art made just for you, from a favorite character to a brand-new world.<br>Here are a few places we could start.</p></section><div class="service-grid"><article class="service"><span class="eyebrow">01 / PERSONAL</span><span class="service-icon" aria-hidden="true">◉</span><h2>Portraits & icons</h2><p>A little piece of you. A portrait or profile icon with personality, made to feel like your own.</p><small>For your profile, or a thoughtful gift.</small></article><article class="service"><span class="eyebrow">02 / ORIGINAL</span><span class="service-icon" aria-hidden="true">✳</span><h2>Character art</h2><p>Give your original character a moment in the spotlight, with a look and a story all their own.</p><small>For the characters you love.</small></article><article class="service"><span class="eyebrow">03 / IMAGINATIVE</span><span class="service-icon" aria-hidden="true">✧</span><h2>Custom illustrations</h2><p>A scene, an idea, or something a little unexpected. Let’s turn your imagination into an illustration.</p><small>For ideas that don’t fit in a box.</small></article></div><section class="process"><span class="eyebrow">HOW IT COULD COME TO LIFE</span><div class="steps"><div><h3><span>01</span> Share your idea</h3><p>Gather your references and tell me what you have in mind.</p></div><div><h3><span>02</span> Find the direction</h3><p>We agree on the details, a quote, and a timeline before starting.</p></div><div><h3><span>03</span> Make it yours</h3><p>Your idea becomes a finished piece of art, created just for you.</p></div></div></section><div class="contact-note">Commission details are being finalized.<p>Contact information and pricing will be added here soon.</p></div></main><footer class="footer"><span>© oswarts. Made with imagination.</span><span>ART, WITH A PERSONAL TOUCH.</span></footer></div>
+</body>
+</html>
